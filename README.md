@@ -1,59 +1,43 @@
-# Sabi
+# Sabi landing page
 
-A quiet social app. Feed, private journal, circles, ephemeral updates, messages.
+The public landing page for Sabi, a quiet social app: a chronological feed,
+circles instead of followers, and a private journal.
+
+| What | Address |
+| --- | --- |
+| This landing page | https://sabi-deeplinkkp.vercel.app |
+| The Sabi app | https://sabi-deeplink.vercel.app |
+
+The two addresses differ by only two letters, so check which one you mean.
+The app's source code is not in this repository.
+
+## Files
+
+```
+index.html      the whole page: markup, styles and script
+og-image.jpg    1200x630 preview image shown when the link is shared
+```
 
 ## Running it
 
-```bash
-npm install
-npm run dev
-```
-
-Requires Node 18+. Opens on http://localhost:5173.
+There is nothing to install or build. Open `index.html` in a browser, or serve
+the folder:
 
 ```bash
-npm run build     # production bundle
-npm run lint      # eslint
-npm run format    # prettier
+python3 -m http.server 8000
 ```
 
-## Structure
+Then open http://localhost:8000.
 
-```
-src/
-  main.jsx            entry point
-  App.jsx             root state and routing
-  theme.js            palettes; every colour resolves through CSS variables
-  constants.js        nav items, layout/visibility options, camera filters
-  data/seed.js        placeholder content — replaced by the API
-  lib/                formatting helpers, SVG placeholder media
-  hooks/              timers, object URLs, scroll lock, double tap
-  components/         reusable pieces (FeedCard, sheets, nav, updates)
-  views/              full screens (Home, Journal, Circles, Profile, ...)
-```
+## Deploying
 
-Two rules worth keeping:
+Vercel deploys this repository. Production is built from `main`.
 
-1. **No component is defined inside another component.** Doing so creates a new
-   type on every render, which unmounts inputs and drops the keyboard. There is
-   an eslint rule (`react/no-unstable-nested-components`) set to error for this.
-2. **No hardcoded colours.** Everything goes through the CSS variables in
-   `theme.js`, which is what lets a theme repaint the whole app.
+## Links to keep right
 
-## Database
-
-`supabase/schema.sql` is the full schema: tables, row-level security, and the
-triggers that keep denormalised counts honest.
-
-Visibility is enforced in the database, not the client. A journal entry is
-private because RLS says only its author can read it, not because the UI hides
-it.
-
-## State of things
-
-Working: the whole interface, four themes, camera capture with filters,
-local persistence.
-
-Not built: the backend. Auth accepts anything, every other person is a constant
-in `data/seed.js`, and reporting shows a toast instead of filing a report.
-That is the next piece of work.
+- **Open Sabi button and globe:** these open the app. If the app's address
+  changes, update both links, the globe's `aria-label`, the `text` variable that
+  draws the address on the globe, and the visible address on the page.
+- **Share preview:** `og:url`, `og:image` and `twitter:image` must be full
+  addresses on this landing page, because `og-image.jpg` is hosted here.
+  Apps such as WhatsApp cache previews, so a change can take time to appear.
